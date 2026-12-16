@@ -2,6 +2,9 @@ import streamlit as st
 import json
 import os
 
+# Keep the admin password in deployment environment variables, not source control.
+ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD")
+
 # Load Stock and Orders
 def load_stock():
     with open("stock.json", "r") as f:
@@ -26,7 +29,7 @@ if not st.session_state.authenticated:
     st.set_page_config(page_title="Perfume Admin Login")
     st.title("🔐 Admin Login")
     password = st.text_input("Enter admin password", type="password")
-    if password == "perfumes":
+    if ADMIN_PASSWORD and password == ADMIN_PASSWORD:
         st.session_state.authenticated = True
         st.experimental_rerun()
     else:
