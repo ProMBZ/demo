@@ -10,6 +10,9 @@ import pandas as pd
 # Load environment variables
 load_dotenv()
 
+# Never hard-code the admin password in source control.
+ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD")
+
 # Set page config FIRST
 st.set_page_config(page_title="RAMAD Perfumes AI Agent", layout="wide")
 
@@ -150,7 +153,7 @@ elif st.session_state.mode == "admin":
     if not st.session_state.authenticated:
         st.title("🔐 Admin Login")
         password = st.text_input("Enter admin password", type="password")
-        if password == "perfumes":
+        if ADMIN_PASSWORD and password == ADMIN_PASSWORD:
             st.session_state.authenticated = True
             st.rerun()
         else:
